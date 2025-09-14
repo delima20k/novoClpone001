@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Clonador de Páginas com Afiliados</title>
+        <link rel="stylesheet" href="style.css">
+        <!-- Google Fonts para h1 estilizado -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+        <style>
+            h1 {
+                font-family: 'Montserrat', Arial, sans-serif;
+                font-size: 2.8rem;
+                color: #ff4746 !important;
+                background: none;
+                letter-spacing: 2px;
+                margin-bottom: 1.5rem;
+                text-align: center;
+                padding: 0.5em 0;
+            }
+        </style>
+</head>
+<body>
+        <!-- HEADER MODERNO -->
+        <header class="custom-header">
+            <div class="header-left">
+                <img src="" alt="Logo" class="header-logo">
+            </div>
+            <div class="header-center">
+                <span class="header-title">Clo<span style="color:#e8da5e">Paginas</span></span>
+            </div>
+            <nav class="header-right">
+                <a href="#criativos">Criativos</a>
+                <a href="cadastro.html">Cadastre-se</a>
+                <a href="login.html">Conecte-se</a>
+                <label class="avatar-upload">
+                    <input type="file" id="avatarInput" accept="image/*" style="display:none">
+                    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar" id="avatarImg" class="avatar-img" title="Trocar avatar">
+                </label>
+                <button class="hamburger" id="menuToggle" aria-label="Menu" type="button">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </button>
+            </nav>
+        </header>
+        <!-- Cookie Consent Banner -->
+        <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;width:100%;background:#222;color:#fff;padding:18px 10px 14px 10px;z-index:9999;text-align:center;font-size:1rem;box-shadow:0 -2px 12px #0002;">
+            Este site utiliza cookies para melhorar sua experiência. Ao continuar navegando, você concorda com nossa <a href="#" style="color:#3a86ff;text-decoration:underline;">Política de Privacidade</a>.
+            <button id="acceptCookies" style="margin-left:18px;padding:7px 18px;background:#3a86ff;color:#fff;border:none;border-radius:5px;font-weight:bold;cursor:pointer;">Aceitar</button>
+        </div>
+        <script>
+            if (!localStorage.getItem('cookieAccepted')) {
+                document.getElementById('cookieConsent').style.display = 'block';
+            }
+            document.getElementById('acceptCookies').onclick = function() {
+                localStorage.setItem('cookieAccepted', 'yes');
+                document.getElementById('cookieConsent').style.display = 'none';
+            };
+        </script>
+    <div class="container">
+    <script>
+    // Avatar upload logic
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarImg = document.getElementById('avatarImg');
+    if (avatarInput && avatarImg) {
+        avatarInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    avatarImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        avatarImg.addEventListener('click', function() {
+            avatarInput.click();
+        });
+    }
+    </script>
+    <h1><span style="color:#e8da5e">Clonador</span> de Páginas de Vendas</h1>
+        <form id="cloneForm">
+            <label for="url">URL da Página:</label>
+            <input type="url" id="url" name="url" required placeholder="https://exemplo.com">
+
+            <label for="affiliate">Link de Afiliado:</label>
+            <input type="text" id="affiliate" name="affiliate" placeholder="Seu link de afiliado">
+
+            <label for="whatsapp">Número do WhatsApp:</label>
+            <input type="text" id="whatsapp" name="whatsapp" placeholder="(99) 99999-9999">
+
+            <label for="pixel">Pixel de Rastreamento (opcional):</label>
+            <textarea id="pixel" name="pixel" placeholder="Cole o código do pixel aqui"></textarea>
+
+            <button type="submit">Clonar </button>
+        </form>
+        <button id="downloadBtn" disabled>Baixar ZIP</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="#criativos">Criativos</a>
+            <a href="cadastro.html">Cadastre-se</a>
+            <a href="login.html">Conecte-se</a>
+            <label class="avatar-upload">
+                <input type="file" id="avatarInputMobile" accept="image/*" style="display:none">
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar" id="avatarImgMobile" class="avatar-img" title="Trocar avatar">
+            </label>
+        </div>
+    </div>
+    <script src="jszip.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Instalação das bibliotecas necessárias
+        // pip install requests beautifulsoup4
+        // Menu hambúrguer mobile (mesmo botão abre/fecha)
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuToggle.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+// Avatar upload mobile
+const avatarInputMobile = document.getElementById('avatarInputMobile');
+const avatarImgMobile = document.getElementById('avatarImgMobile');
+if (avatarInputMobile && avatarImgMobile) {
+    avatarInputMobile.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                avatarImgMobile.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    avatarImgMobile.addEventListener('click', function() {
+        avatarInputMobile.click();
+    });
+}
+    </script>
+</body>
+</html>

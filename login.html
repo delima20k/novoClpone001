@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - CloPaginas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    h1 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2.2rem;
+      color: var(--cor-primaria) !important;
+      text-align: center;
+      margin: 0 0 1.2rem 0;
+      letter-spacing: 1px;
+    }
+    .social-buttons { display:flex; flex-direction:column; gap:12px; margin-top:4px; }
+    .social-btn { display:flex; align-items:center; gap:10px; justify-content:center; padding:12px 16px; font-weight:600; border-radius:8px; border:2px solid transparent; cursor:pointer; font-size:0.95rem; transition:.3s; }
+    .social-btn img { width:22px; height:22px; }
+    .google-btn { background:#fff; color:#444; border-color:#ddd; }
+    .google-btn:hover { box-shadow:0 4px 18px -4px rgba(0,0,0,0.15); }
+    .facebook-btn { background:#1877F2; color:#fff; }
+    .facebook-btn:hover { background:#145fcc; }
+    .divider { text-align:center; position:relative; margin:18px 0 8px 0; font-size:0.85rem; color:#666; }
+    .divider:before, .divider:after { content:''; position:absolute; top:50%; width:40%; height:1px; background:#ddd; }
+    .divider:before { left:0; }
+    .divider:after { right:0; }
+    form.login-form label { font-weight:600; }
+    form.login-form small { font-size:0.7rem; color:#555; display:block; margin-top:4px; }
+    .alt-link { text-align:center; margin-top:16px; font-size:0.85rem; }
+    .alt-link a { color:var(--cor-primaria); text-decoration:none; font-weight:600; }
+    .alt-link a:hover { text-decoration:underline; }
+    .error-msg { display:none; margin-top:10px; font-size:0.8rem; font-weight:600; color:#c0392b; }
+    .forgot-link { display:block; text-align:right; margin-top:4px; font-size:0.85rem; }
+    .forgot-link a { color:var(--cor-primaria); text-decoration:none; }
+    .forgot-link a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="container" style="max-width:480px; margin: 60px auto;">
+    <h1>Entrar</h1>
+
+    <div class="social-buttons">
+      <button type="button" class="social-btn google-btn" id="googleLogin">
+        <img src="https://www.gstatic.com/images/branding/product/1x/gsa_48dp.png" alt="Google"> Entrar com Google
+      </button>
+      <button type="button" class="social-btn facebook-btn" id="facebookLogin">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" alt="Facebook"> Entrar com Facebook
+      </button>
+    </div>
+
+    <div class="divider">ou entre com email</div>
+
+    <form id="loginForm" class="login-form">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="voce@exemplo.com">
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" name="senha" required minlength="6" placeholder="Sua senha">
+  <div class="forgot-link"><a href="recuperar.html">Esqueci minha senha</a></div>
+      <div class="error-msg" id="loginErro">Email ou senha inválidos.</div>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <div class="alt-link">Não tem conta? <a href="cadastro.html">Cadastre-se</a></div>
+  </div>
+
+  <script>
+    // Validação fake de login
+    const form = document.getElementById('loginForm');
+    const erro = document.getElementById('loginErro');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      erro.style.display = 'none';
+      // Simulação: sempre erro
+      erro.style.display = 'block';
+    });
+    document.getElementById('googleLogin').addEventListener('click', ()=>{
+      alert('Integração com Google OAuth iria aqui.');
+    });
+    document.getElementById('facebookLogin').addEventListener('click', ()=>{
+      alert('Integração com Facebook OAuth iria aqui.');
+    });
+  </script>
+</body>
+</html>
